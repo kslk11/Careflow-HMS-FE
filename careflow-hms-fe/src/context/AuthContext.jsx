@@ -42,7 +42,12 @@ export function AuthProvider({ children }) {
     router.push(ROLE_REDIRECT[loggedInUser.role] ?? "/login");
   };
 
-  const logout = () => {
+  const logout = async () => {
+    try {
+      await api.post("/api/auth/logout");
+    } catch {
+      // ignore — proceed with local cleanup regardless
+    }
     setUser(null);
     localStorage.removeItem("careflow_user");
     localStorage.removeItem("careflow_token");
