@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/Users/kaushal/Desktop/careflow_hms/CAREFLOW_HMS_FE/careflow-hms-fe && find . -type f -o -type d | head -150)",
+      "Read(//c/c/Users/kaushal/Desktop/careflow_hms/CAREFLOW_HMS_FE/**)"
+    ]
+  }
+}
