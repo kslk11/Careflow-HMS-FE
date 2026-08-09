@@ -137,7 +137,7 @@ export default function LoginPage() {
     try {
       await login(loginEmail, loginPassword);
     } catch (err) {
-      setLoginError(err?.message || "Login failed");
+      setLoginError(err?.response?.data?.message || "Login failed");
     } finally {
       setLoginLoading(false);
     }
@@ -154,7 +154,7 @@ export default function LoginPage() {
       setSignupName(""); setSignupEmail(""); setSignupPassword(""); setSignupConfirm("");
       setTimeout(goToLogin, 1600);
     } catch (err) {
-      setSignupError(err?.message || "Signup failed");
+      setSignupError(err?.response?.data?.message || "Signup failed");
     } finally {
       setSignupLoading(false);
     }

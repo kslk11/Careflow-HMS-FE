@@ -8,10 +8,13 @@ api.interceptors.request.use(config => {
   return config;
 });
 
+const AUTH_ENDPOINTS = ['/api/auth/login', '/api/auth/signup'];
+
 api.interceptors.response.use(
   res => res,
   err => {
-    if (err.response?.status === 401) {
+    const isAuthEndpoint = AUTH_ENDPOINTS.some(url => err.config?.url?.includes(url));
+    if (err.response?.status === 401 && !isAuthEndpoint) {
       localStorage.removeItem('careflow_token');
       localStorage.removeItem('careflow_user');
       window.location.href = '/login';
